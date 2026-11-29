@@ -36,6 +36,17 @@ buildLinux rec {
     # registered, aborting...". Rust being on, the config generator answers m.
     CPUFREQ_DT_RUST = no;
     DRM_POWERVR = module;
+
+    # Built in, as the fixed regulators of the USB ports and of the USB hub
+    # are switched by a GPIO of the SoC and by one of an I2C expander: as
+    # modules they load half a minute into the boot, long after the kernel
+    # has warned that both regulators still wait for their supplier
+    # ("deferred probe pending"), and after dwc3 has bound, which then
+    # cannot be linked to the hub's regulator ("Failed to create device
+    # link").
+    GPIO_DWAPB = yes;
+    GPIO_PCA953X = yes;
+    I2C_DESIGNWARE_PLATFORM = yes;
     PSTORE = yes;
     PWM_TH1520 = module;
 
