@@ -152,7 +152,7 @@ Kernel, U-Boot and OpenSBI sources:
 
 - <https://github.com/moeleak/linux.git>
 - <https://github.com/revyos/thead-u-boot.git>
-- <https://github.com/revyos/thead-opensbi.git>
+- <https://github.com/revyos/opensbi.git> (branch `th1520-v1.6`)
 
 And other efforts to bring Fedora to LicheePi 4A:
 
