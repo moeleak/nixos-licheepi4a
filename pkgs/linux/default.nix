@@ -14,8 +14,8 @@ buildLinux rec {
   src = fetchFromGitHub {
     owner = "moeleak";
     repo = "linux";
-    rev = "c43e3bfd3edf96344672b1a9a3642771a0062676"; # revyos/7.3.y on 2026-11-20
-    sha256 = "sha256-oTra2JXYm3SbpffB/CMjEVSn5HX2+544tcKV6iAbLj4=";
+    rev = "9993584e03ab922cd26e42b7916921268964ae92"; # revyos/7.3.y on 2026-11-29
+    sha256 = "sha256-rQwsBvS7iBYsJtoxq69DHsbKVF39A6BaJpfvpiVa82o=";
   };
 
   defconfig = "debian_defconfig";
