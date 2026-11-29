@@ -31,6 +31,10 @@ buildLinux rec {
   features.rust = true;
 
   structuredExtraConfig = with lib.kernel; {
+    # Off: it registers a driver named cpufreq-dt, as CPUFREQ_DT does, and
+    # whichever of the two loads second logs "Driver 'cpufreq-dt' is already
+    # registered, aborting...". Rust being on, the config generator answers m.
+    CPUFREQ_DT_RUST = no;
     DRM_POWERVR = module;
     PSTORE = yes;
     PWM_TH1520 = module;
